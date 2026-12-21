@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短视频作品集</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1b1917; --sub:#857f75; --line:#e9e3d8;
+    --accent:#e0591f; --accent-soft:#fdeee6; --radius:20;
+    --shadow:0 4px 18px rgba(70,58,38,.07); --shadow-hi:0 16px 38px rgba(70,58,38,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px 80px}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;padding:60px 0 30px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-140px;right:-100px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(224,89,31,.12),transparent 70%);
+  }
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
+  .kicker::before{content:"";width:28px;height:2px;background:var(--accent)}
+  .hero h1{font-size:clamp(30px,4.8vw,44px);font-weight:900;letter-spacing:.5px;line-height:1.18;margin-top:18px}
+  .hero .lead{color:var(--sub);font-size:15.5px;margin-top:14px;max-width:580px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .chip{font-size:12.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px;box-shadow:var(--shadow)}
+  .stat .num{font-size:28px;font-weight:900;letter-spacing:.5px}
+  .stat .num small{font-size:13px;font-weight:600;color:var(--sub);margin-left:2px}
+  .stat .lbl{font-size:12.5px;color:var(--sub);margin-top:5px}
+
+  /* ===== Section ===== */
+  .sec{margin-top:50px}
+  .sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:24px}
+  .sec-head .idx{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.12em}
+  .sec-head h2{font-size:22px;font-weight:900;letter-spacing:.5px}
+  .sec-head .en{font-size:12px;color:var(--sub);letter-spacing:.18em;text-transform:uppercase;margin-top:3px}
+  .sec-head .cnt{margin-left:auto;font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--line);padding:6px 13px;border-radius:999px}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  /* ===== Card ===== */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hi)}
+  .media{position:relative;aspect-ratio:3/4;background:#111;overflow:hidden}
+  .media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+  .media .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 46%)}
+  .badge{position:absolute;top:13px;left:13px;font-size:11px;font-weight:800;color:#fff;background:var(--accent);padding:4px 11px;border-radius:999px;letter-spacing:.05em}
+  .metric-chip{position:absolute;left:13px;bottom:13px;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+  .metric-chip svg{width:13px;height:13px;fill:#fff}
+  .metric-chip small{font-weight:500;opacity:.8}
+  .play-btn{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;border:none;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .16s ease}
+  .play-btn:hover{transform:scale(1.07)}
+  .play-btn svg{width:22px;height:22px;fill:var(--ink);margin-left:3px}
+  .body{padding:16px 17px 17px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .title{font-size:15px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  .foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <a href="index.html" style="display:inline-block;margin-bottom:14px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none">← 返回简历主页</a>
+    <span class="kicker">Portfolio · Showreel</span>
+    <h1>乐园互动 · 搞笑短视频作品</h1>
+    <p class="lead">聚焦乐园 NPC 互动、方言喜剧与整活整蛊，以下为按作品表现整理的精选视频，均按播放量由高到低排列。</p>
+    <div class="chips">
+      <span class="chip">NPC 互动</span><span class="chip">方言喜剧</span><span class="chip">整活整蛊</span><span class="chip">街头采访</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stat-v">–</div><div class="lbl">精选视频</div></div>
+      <div class="stat"><div class="num" id="stat-vp">–</div><div class="lbl">累计播放</div></div>
+      <div class="stat"><div class="num" id="stat-hot">–</div><div class="lbl">10 万+ 爆款</div></div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="idx">01</span>
+      <div><h2>精选视频</h2><div class="en">Showreel</div></div>
+      <span class="cnt" id="cnt-v"></span>
+    </div>
+    <div class="grid" id="grid-v"></div>
+  </section>
+
+  <footer class="foot">
+    <div>数据口径：视频展示播放量；均按作品表现由高到低排列。采集时间：2026-12-21。</div>
+  </footer>
+</div>
+
+<script>
+const DATA = {"videos": [{"id": "6a34f37c0000000021008b73", "play": 1424020, "title": "坐海盗船还不给叫吗？", "src": "assets/xhs_video/6a34f37c0000000021008b73.mp4", "poster": "assets/xhs_video/poster/6a34f37c0000000021008b73.jpg"}, {"id": "6a37e4980000000007023410", "play": 1204888, "title": "哥们别睡了，女朋友查手机了", "src": "assets/xhs_video/6a37e4980000000007023410.mp4", "poster": "assets/xhs_video/poster/6a37e4980000000007023410.jpg"}, {"id": "7694657022390046137", "play": 240000, "title": "终于把焚决交出来了", "src": "assets/dy_7694657022390046137.mp4", "poster": "assets/poster/dy_7694657022390046137.jpg"}, {"id": "sph_E", "play": 226090, "title": "依依妖妖是什么意思", "src": "assets/sph/sph_E.mp4", "poster": "assets/sph/poster/sph_E.jpg"}, {"id": "7700227002687980389", "play": 223000, "title": "怕痒的人干不了这个", "src": "assets/dy_7700227002687980389.mp4", "poster": "assets/poster/dy_7700227002687980389.jpg"}, {"id": "7705395488917066618", "play": 206000, "title": "打工人狠狠共情了", "src": "assets/dy_7705395488917066618.mp4", "poster": "assets/poster/dy_7705395488917066618.jpg"}, {"id": "sph_B", "play": 205386, "title": "听说广西人很会说谎？", "src": "assets/sph/sph_B.mp4", "poster": "assets/sph/poster/sph_B.jpg"}, {"id": "sph_A", "play": 203539, "title": "来个广西人说下是真的吗", "src": "assets/sph/sph_A.mp4", "poster": "assets/sph/poster/sph_A.jpg"}, {"id": "sph_C", "play": 111941, "title": "来个广西人说一下真的是这样吗", "src": "assets/sph/sph_C.mp4", "poster": "assets/sph/poster/sph_C.jpg"}, {"id": "7697284563231683706", "play": 100000, "title": "MD怎么才能不带脏话说出来", "src": "assets/dy_7697284563231683706.mp4", "poster": "assets/poster/dy_7697284563231683706.jpg"}, {"id": "7696877847293617337", "play": 24000, "title": "女生更懂女生 乐园万圣节女NPC比肌肉男还受欢迎", "src": "assets/dy_7696877847293617337.mp4", "poster": "assets/poster/dy_7696877847293617337.jpg"}]};
+
+function fmt(n){
+  if(n>=10000) return (n/10000).toFixed(n%10000?1:0).replace(/\.0$/,'')+'<small>万</small>';
+  return String(n);
+}
+const playIcon = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+
+function renderVideos(){
+  const grid=document.getElementById('grid-v');
+  grid.innerHTML = DATA.videos.map((it,i)=>{
+    const hot = it.play>=100000;
+    return `
+    <div class="card">
+      <div class="media">
+        <video id="v-${i}" poster="${it.poster}" preload="metadata" playsinline src="${it.src}"></video>
+        <div class="shade"></div>
+        ${hot?'<span class="badge">热门</span>':''}
+        <button class="play-btn" data-i="${i}" aria-label="播放">${playIcon}</button>
+        <span class="metric-chip">${playIcon}${fmt(it.play)}<small>播放</small></span>
+      </div>
+      <div class="body">
+        <div class="title">${it.title}</div>
+      </div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.play-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const v=document.getElementById('v-'+btn.dataset.i);
+      v.controls=true; v.play(); btn.style.display='none';
+    });
+  });
+}
+
+renderVideos();
+document.getElementById('cnt-v').textContent = DATA.videos.length + ' 条';
+document.getElementById('stat-v').textContent = DATA.videos.length;
+document.getElementById('stat-vp').innerHTML = fmt(DATA.videos.reduce((s,x)=>s+x.play,0));
+document.getElementById('stat-hot').textContent = DATA.videos.filter(x=>x.play>=100000).length;
+</script>
+</body>
+</html>
