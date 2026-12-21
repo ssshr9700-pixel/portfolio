@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>短视频编导作品合集</title>
+<title>熊宝琳作品集 · 精选作品</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <style>
   :root{
@@ -139,7 +139,7 @@ function renderVideos(){
     return `
     <div class="card">
       <div class="media">
-        <video id="v-${i}" poster="${it.poster}" preload="metadata" playsinline src="${it.src}"></video>
+        <video id="v-${i}" poster="${it.poster}" preload="metadata" playsinline webkit-playsinline x5-playsinline src="${it.src}"></video>
         <div class="shade"></div>
         ${hot?'<span class="badge">热门</span>':''}
         <button class="play-btn" data-i="${i}" aria-label="播放">${playIcon}</button>
@@ -151,9 +151,16 @@ function renderVideos(){
     </div>`;
   }).join('');
   grid.querySelectorAll('.play-btn').forEach(btn=>{
+    const v=document.getElementById('v-'+btn.dataset.i);
+    const shade=v.parentElement.querySelector('.shade');
+    const hide=()=>{btn.style.display='none'; if(shade) shade.style.opacity='0'};
+    const show=()=>{btn.style.display='flex'};
+    v.addEventListener('playing',hide);
+    v.addEventListener('error',show);
     btn.addEventListener('click',()=>{
-      const v=document.getElementById('v-'+btn.dataset.i);
-      v.controls=true; v.play(); btn.style.display='none';
+      v.controls=true;
+      const p=v.play();
+      if(p&&typeof p.catch==='function'){ p.catch(()=>{ v.controls=true; show(); }); }
     });
   });
 }
